@@ -1,6 +1,7 @@
-data/
 __pycache__/
 *.zip
 slurm_*.err
 experiments/experiment1_adaptive_joint_growth/
 .ipynb_checkpoints/
+data/_cache/matplotlib/
+data/MNIST/mnist_3v5_pca10.npz

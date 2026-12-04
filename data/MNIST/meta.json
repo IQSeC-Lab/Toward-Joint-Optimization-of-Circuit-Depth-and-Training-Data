@@ -1,0 +1,9 @@
+{
+  "synthetic": false,
+  "digits": [
+    3,
+    5
+  ],
+  "n_train_pool": 12000,
+  "n_test": 1000
+}
