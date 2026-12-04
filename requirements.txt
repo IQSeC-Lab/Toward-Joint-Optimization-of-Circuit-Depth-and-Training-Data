@@ -1,0 +1,10 @@
+# Python 3.10 (tested). Pin PennyLane: the circuits and the Adam optimizer API follow 0.42.x.
+pennylane==0.42.3
+numpy
+scipy
+scikit-learn
+matplotlib
+pandas
+# Only needed if scikit-learn cannot reach OpenML (fallback MNIST downloaders):
+# torchvision
+# tensorflow

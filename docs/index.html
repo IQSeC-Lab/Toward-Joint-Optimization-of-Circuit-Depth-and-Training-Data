@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toward Joint Optimization of Circuit Depth and Training Data Size in Adaptively Grown Quantum Classifiers</title>
+<meta name="description" content="Does Q-FLAIR's gate-by-gate circuit growth, run at five training-set sizes on 784-pixel MNIST 3 vs 5, follow a joint depth-data scaling pattern predicted by Caro et al.'s generalization bound? NeurIPS 2026 SaTQuML workshop.">
+<style>
+:root{
+  --bg:#fbfbfd; --surface:#ffffff; --ink:#1a1d26; --muted:#5b6272; --line:#e3e6ee;
+  --navy:#1f3864; --red:#c00000; --blue:#156082; --soft:#eef2f9; --softred:#fdf1f1; --amber:#ffe299; --green:#cfebcf; --gblue:#d6e6f5; --ggrey:#e2e2e2;
+  --shadow:0 1px 2px rgba(20,30,60,.06),0 6px 24px rgba(20,30,60,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1218;--surface:#171b24;--ink:#e8eaf0;--muted:#a3abbb;--line:#2a3040;--navy:#9db7e8;--red:#ff7b7b;--blue:#6cc0e0;--soft:#1b2231;--softred:#2a1b1d;--amber:#6b5a1f;--green:#2c4a2c;--gblue:#27405c;--ggrey:#3a3f4b;--shadow:none}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",Calibri,system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.hero{padding:64px 0 36px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--soft),var(--bg))}
+.venue{display:inline-block;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:14px}
+h1{font-size:clamp(28px,4.6vw,46px);line-height:1.15;margin:0 0 20px;color:var(--navy);letter-spacing:-.01em}
+.authors{font-size:19px;margin:0 0 4px}
+.authors sup{color:var(--muted)}
+.affil{color:var(--muted);font-size:15px;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--navy);color:var(--navy);text-decoration:none;font-weight:600;font-size:15px;background:var(--surface)}
+.btn.primary{background:var(--navy);color:var(--bg)}
+.btn:hover{filter:brightness(1.08)}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:20px;overflow-x:auto;padding:10px 20px;white-space:nowrap;font-size:14.5px}
+nav.toc a{text-decoration:none;color:var(--muted);font-weight:600}
+nav.toc a:hover{color:var(--navy)}
+section{padding:52px 0 8px}
+h2{font-size:30px;color:var(--navy);margin:0 0 6px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:3px;background:var(--red);opacity:.85;border-radius:3px;max-width:140px}
+h3{font-size:20px;margin:28px 0 6px;color:var(--ink)}
+p{margin:12px 0}
+.lead{font-size:19px;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:26px 0 4px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:34px;line-height:1.1;color:var(--navy);letter-spacing:-.01em}
+.stat span{color:var(--muted);font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow);margin:18px 0}
+.rq{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.rq .card{margin:0;border-left:5px solid var(--red)}
+.rq .card b{color:var(--red)}
+figure{margin:20px 0}
+figure img,figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:15px;color:var(--muted);margin-top:8px}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;position:relative}
+.panel span{position:absolute;left:10px;top:6px;font-weight:700;color:#1a1d26;background:#ffffffcc;padding:0 6px;border-radius:6px}
+.panel img{border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line)}
+th{background:var(--blue);color:#fff;font-weight:600}
+th:first-child,td:first-child{text-align:center;font-weight:700}
+tbody tr:hover{background:var(--soft)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);background:var(--surface)}
+.math{font-family:"Cambria Math","STIX Two Math",Cambria,serif;font-size:19px;background:var(--soft);border-radius:12px;padding:14px 18px;margin:14px 0;overflow-x:auto;white-space:nowrap}
+code,pre{font:14.5px/1.55 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+pre{background:#0f1420;color:#e8ecf5;padding:16px 18px;border-radius:12px;overflow-x:auto}
+code{background:var(--soft);padding:1px 6px;border-radius:6px}
+pre code{background:none;padding:0}
+ul{padding-left:22px}li{margin:6px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:64px;padding:30px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.refs{font-size:15px;color:var(--muted)}
+.refs li{margin:8px 0}
+/* schematic */
+.schem text{font-family:"Segoe UI",Calibri,system-ui,sans-serif;fill:var(--ink)}
+.schem .t15{font-size:15px}.schem .t16{font-size:16px}.schem .t17{font-size:17px}.schem .t18{font-size:18px}.schem .t20{font-size:20px}.schem .t28{font-size:28px}
+.schem .c{text-anchor:middle}.schem .r{text-anchor:end}.schem .b{font-weight:700}
+.schem .navy{fill:var(--navy)}.schem .red{fill:var(--red)}.schem .muted{fill:var(--muted)}
+.schem .g rect{stroke:var(--ink);stroke-width:2}.schem .g text{text-anchor:middle;font-weight:700;font-size:18px}
+.schem .g.blue rect{fill:var(--gblue)}.schem .g.amber rect{fill:var(--amber)}.schem .g.green rect{fill:var(--green)}.schem .g.grey rect{fill:var(--ggrey)}
+.schem .wire{stroke:var(--muted);stroke-width:2.2}
+.schem .axis{stroke:var(--ink);stroke-width:2}
+.schem .p1box{fill:var(--soft);stroke:var(--navy);stroke-width:2.5}
+.schem .p2box{fill:var(--softred);stroke:var(--red);stroke-width:2.5}
+.schem .meas{fill:var(--surface);stroke:var(--ink);stroke-width:2.5}
+.schem .kbox{fill:var(--surface);stroke:var(--red);stroke-width:2.5}
+.schem .bbox{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.schem .bracket{fill:none;stroke:var(--navy);stroke-width:3}
+.schem .arrow{stroke:var(--red);stroke-width:3.5}.schem .arrowhead{fill:var(--red)}
+.schem .thr{stroke:var(--navy);stroke-width:2.5;stroke-dasharray:7 5}
+.schem .barhi{fill:var(--red)}.schem .barlo{fill:#a6a6a6}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <span class="venue">NeurIPS 2026 Workshop · SaTQuML</span>
+  <h1>Toward Joint Optimization of Circuit Depth and Training Data Size in Adaptively Grown Quantum Classifiers</h1>
+  <p class="authors">Saeefa Rubaiyet Nowmi<sup>1</sup>, Md Mahmuduzzaman Kamol<sup>1</sup>, Mohammad Saidur Rahman<sup>2</sup></p>
+  <p class="affil"><sup>1</sup> Old Dominion University, Norfolk, VA, USA &nbsp;·&nbsp; <sup>2</sup> University of Texas at El Paso, El Paso, TX, USA</p>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/IQSeC-Lab/Toward-Joint-Optimization-of-Circuit-Depth-and-Training-Data">Code on GitHub</a>
+    <a class="btn" href="#results">Results</a>
+    <a class="btn" href="#reproduce">Reproduce</a>
+    <a class="btn" href="#cite">Cite</a>
+  </div>
+</div></header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#overview">Overview</a><a href="#method">Methodology</a><a href="#setup">Setup</a><a href="#results">Results</a><a href="#discussion">Discussion</a><a href="#reproduce">Reproduce</a><a href="#cite">Cite</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="overview">
+  <h2>Overview</h2>
+  <p class="lead">Building a quantum model involves a tradeoff: how complex the circuit should be, and how much training data it needs. We ask whether two known results combine into a predictable scaling law.</p>
+  <div class="rq">
+    <div class="card"><b>Caro et al.</b><br>Models with fewer trainable gates need less training data to generalize. The error scales as O(√(T log T / N)), tightening to O(√(K log(MT) / N)) when only K of the T gates change substantially in training.</div>
+    <div class="card"><b>Q-FLAIR</b><br>A feature-map circuit can be grown gate by gate from empty, stopping once further growth no longer improves the training loss.</div>
+  </div>
+  <h3>Research questions</h3>
+  <ul>
+    <li><b>RQ1.</b> Does Q-FLAIR's stopping rule pick larger or smaller circuits as the training-set size N grows?</li>
+    <li><b>RQ2.</b> Does the generalization gap track Caro et al.'s bound?</li>
+  </ul>
+  <h3>Short answer</h3>
+  <p>No joint depth–data scaling pattern emerges on full-resolution 784-pixel MNIST 3 vs 5. Circuit size and accuracy both vary non-monotonically with N. The bound is never violated, but it predicts the gap only weakly.</p>
+  <div class="stats">
+    <div class="stat"><b>16–23</b><span>gates in the converged circuit, with no trend in N</span></div>
+    <div class="stat"><b>84–89%</b><span>test accuracy, non-monotone in N</span></div>
+    <div class="stat"><b>14 / 14</b><span>applicable runs with the gap below the bound (15 runs total, one not applicable)</span></div>
+    <div class="stat"><b>r = 0.12</b><span>correlation of gap with the bound (r = 0.05 with T alone)</span></div>
+  </div>
+  <h3>Contributions</h3>
+  <ul>
+    <li>A faithful reimplementation of Q-FLAIR's growth mechanism: the exact gate pool, observable, analytic reconstruction and stopping rule. A bounded scalar optimizer replaces brute-force grid search over features, which makes d = 784 tractable.</li>
+    <li>A joint fine-tuning stage that makes Caro et al.'s K measurable for a Q-FLAIR-grown circuit, with a safety comparison against the pre-fine-tune result.</li>
+    <li>An empirical finding: on high-dimensional raw-pixel data, circuit size and accuracy vary noisily with N, with no discernible scaling trend.</li>
+  </ul>
+</section>
+
+<section id="method">
+  <h2>Methodology</h2>
+  <p>Each run has two phases. Phase 1 is Q-FLAIR's own growth loop and is left unmodified. Phase 2 is our addition, and it exists only to make Caro et al.'s K measurable.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 980 800" role="img" aria-labelledby="schT schD" class="schem"><title id="schT">Methodology schematic</title><desc id="schD">A five-qubit circuit grown one gate at a time (Phase 1), followed by a joint Adam fine-tune that counts the active gates K (Phase 2).</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="arrowhead"/></marker></defs>
+<rect x="0" y="0" width="980" height="66" rx="16" class="p1box"/>
+<text x="490" y="28" class="t18 c" ><tspan class="b navy">Phase 1 · Q-FLAIR growth.</tspan> Append the single best gate each step (analytic candidate scan,</text>
+<text x="490" y="52" class="t18 c">then pick weight and pixel) until the loss gain falls below 10<tspan dy="-6" font-size="12">−3</tspan></text>
+<text x="84" y="166" class="t18 r"><tspan class="b">q0</tspan> |0⟩</text>
+<line x1="96" y1="160" x2="780" y2="160" class="wire"/>
+<text x="84" y="220" class="t18 r"><tspan class="b">q1</tspan> |0⟩</text>
+<line x1="96" y1="214" x2="780" y2="214" class="wire"/>
+<text x="84" y="274" class="t18 r"><tspan class="b">q2</tspan> |0⟩</text>
+<line x1="96" y1="268" x2="780" y2="268" class="wire"/>
+<text x="84" y="328" class="t18 r"><tspan class="b">q3</tspan> |0⟩</text>
+<line x1="96" y1="322" x2="780" y2="322" class="wire"/>
+<text x="84" y="382" class="t18 r"><tspan class="b">q4</tspan> |0⟩</text>
+<line x1="96" y1="376" x2="780" y2="376" class="wire"/>
+<text x="153" y="118" class="t16 c b navy">t=1</text>
+<g class="g blue"><rect x="116" y="139" width="74" height="42" rx="8"/><text x="153" y="166">Ry</text></g>
+<text x="247" y="118" class="t16 c b navy">t=2</text>
+<g class="g amber"><rect x="210" y="247" width="74" height="42" rx="8"/><text x="247" y="274">Rx(x)</text></g>
+<text x="341" y="118" class="t16 c b navy">t=3</text>
+<g class="g green"><rect x="304" y="139" width="74" height="96" rx="8"/><text x="341" y="193">Rxx</text></g>
+<text x="435" y="118" class="t16 c b navy">t=4</text>
+<g class="g grey"><rect x="398" y="301" width="74" height="42" rx="8"/><text x="435" y="328">H</text></g>
+<text x="529" y="118" class="t16 c b navy">t=5</text>
+<g class="g green"><rect x="492" y="301" width="74" height="96" rx="8"/><text x="529" y="355">Ryy</text></g>
+<text x="623" y="277" class="t28 c b">· · ·</text>
+<text x="717" y="118" class="t16 c b navy">t=T*</text>
+<g class="g amber"><rect x="680" y="193" width="74" height="42" rx="8"/><text x="717" y="220">Ry(x)</text></g>
+<rect x="800" y="126" width="170" height="284" rx="12" class="meas"/>
+<text x="885" y="216" class="t28 c b">⟨Z⟩</text><text x="885" y="280" class="t18 c b">Measure</text><text x="885" y="336" class="t17 c">class 3 vs 5</text>
+<path d="M116 410 V420 H754 V410" class="bracket"/>
+<text x="435.0" y="446" class="t17 c navy">T* gates on a 5-qubit ring · each data gate reads one pixel of x</text>
+<g class="g blue"><rect x="60" y="462" width="26" height="18" rx="4"/></g><text x="94" y="477" class="t16">Rx, Ry(θ)</text>
+<g class="g amber"><rect x="234" y="462" width="26" height="18" rx="4"/></g><text x="268" y="477" class="t16">data-encoded angle θ·x</text>
+<g class="g green"><rect x="518" y="462" width="26" height="18" rx="4"/></g><text x="552" y="477" class="t16">two-qubit Rxx, Ryy</text>
+<g class="g grey"><rect x="762" y="462" width="26" height="18" rx="4"/></g><text x="796" y="477" class="t16">Hadamard</text>
+<rect x="0" y="500" width="980" height="290" rx="16" class="p2box"/>
+<text x="20" y="534" class="t20 b red">Phase 2 · Joint Adam fine-tune (ours)</text><text x="960" y="532" class="t15 r muted" font-style="italic">(illustrative values)</text>
+<text x="22" y="576" class="t18 b navy">① Warm start</text>
+<line x1="18" y1="618" x2="296" y2="618" class="wire"/>
+<g class="g blue"><rect x="24" y="598" width="56" height="40" rx="8"/><text x="52" y="624">θ₁</text></g>
+<g class="g blue"><rect x="92" y="598" width="56" height="40" rx="8"/><text x="120" y="624">θ₂</text></g>
+<g class="g blue"><rect x="160" y="598" width="56" height="40" rx="8"/><text x="188" y="624">θ₃</text></g>
+<g class="g blue"><rect x="228" y="598" width="56" height="40" rx="8"/><text x="256" y="624">θ_T</text></g>
+<text x="22" y="676" class="t16">Adam updates all θ jointly,</text>
+<text x="22" y="700" class="t16">starting from the grown circuit;</text>
+<text x="22" y="724" class="t16">keep the lower validation loss.</text>
+<line x1="306" y1="618" x2="330" y2="618" class="arrow" marker-end="url(#ah)"/>
+<text x="340" y="576" class="t18 b navy">② Weight change per gate |Δθ<tspan dy="5" font-size="13">k</tspan><tspan dy="-5">|</tspan></text>
+<line x1="372" y1="750" x2="372" y2="622" class="axis"/><line x1="372" y1="750" x2="672" y2="750" class="axis"/>
+<rect x="380" y="663.5" width="18" height="86.5" class="barhi"/>
+<rect x="404" y="742.1" width="18" height="7.9" class="barlo"/>
+<rect x="428" y="746.1" width="18" height="3.9" class="barlo"/>
+<rect x="452" y="683.1" width="18" height="66.9" class="barhi"/>
+<rect x="476" y="738.2" width="18" height="11.8" class="barlo"/>
+<rect x="500" y="647.7" width="18" height="102.3" class="barhi"/>
+<rect x="524" y="734.3" width="18" height="15.7" class="barlo"/>
+<rect x="548" y="746.1" width="18" height="3.9" class="barlo"/>
+<rect x="572" y="702.8" width="18" height="47.2" class="barhi"/>
+<rect x="596" y="742.1" width="18" height="7.9" class="barlo"/>
+<rect x="620" y="738.2" width="18" height="11.8" class="barlo"/>
+<rect x="644" y="714.6" width="18" height="35.4" class="barhi"/>
+<line x1="372" y1="730.3" x2="672" y2="730.3" class="thr"/><text x="366" y="735.3" class="t15 r b navy">0.05</text>
+<text x="522" y="772" class="t15 c">gate k (1 … T*)</text>
+<line x1="690" y1="618" x2="716" y2="618" class="arrow" marker-end="url(#ah)"/>
+<text x="726" y="576" class="t18 b navy">③ Count K, test the bound</text>
+<rect x="722" y="592" width="240" height="50" rx="10" class="kbox"/><text x="842" y="624" class="t18 c b">K = #{ k : |Δθ<tspan dy="5" font-size="13">k</tspan><tspan dy="-5">| &gt; 0.05 }</tspan></text>
+<rect x="722" y="656" width="240" height="118" rx="10" class="bbox"/>
+<text x="842" y="686" class="t17 c b">B<tspan dy="5" font-size="12">K</tspan><tspan dy="-5"> = min</tspan><tspan dy="5" font-size="12">K</tspan><tspan dy="-5"> [ √(K log(MT)/N)</tspan></text>
+<text x="842" y="712" class="t17 c b">+ Σ<tspan dy="5" font-size="12">k&gt;K</tspan><tspan dy="-5"> M Δ</tspan><tspan dy="5" font-size="12">k</tspan><tspan dy="-5"> ]</tspan></text>
+<text x="842" y="746" class="t16 c">compared with the measured</text><text x="842" y="766" class="t16 c">generalization gap</text>
+</svg>
+    <figcaption>Schematic of the pipeline. The circuit is a 5-qubit ring grown one gate at a time (Phase 1). A joint Adam fine-tune then moves all weights together, and K counts the gates that move by more than 0.05 (Phase 2). The gate sequence and bar heights are illustrative, not taken from a specific run.</figcaption>
+  </figure>
+
+  <h3>Phase 1 · Gate-by-gate growth</h3>
+  <ul>
+    <li><b>Gate pool.</b> The pool matches Q-FLAIR's Eq. 25: Rx(θ), Ry(θ), Rx(θ, x<sub>k</sub>), Ry(θ, x<sub>k</sub>), Rxx(θ), Ryy(θ), Rxx(θ, x<sub>k</sub>), Ryy(θ, x<sub>k</sub>) and H, placed on a 5-qubit ring.</li>
+    <li><b>Analytic reconstruction.</b> For each candidate, the model output is rebuilt as a closed-form sinusoid of its rotation angle. This costs only 2 extra quantum evaluations per candidate group.</li>
+    <li><b>Classical selection.</b> The loss-minimizing weight is found classically. At d = 784 candidate pixels, brute-force search over the feature index is too slow, so a bounded scalar minimizer (tolerance 10<sup>−3</sup>) replaces it.</li>
+    <li><b>Observable and loss.</b> The observable is the all-zero-state projector, and the loss is the negative log-likelihood.</li>
+    <li><b>Stopping rule.</b> Growth stops the first time the best candidate improves the training loss by less than ΔL = 10<sup>−3</sup>. There is no additional cap on circuit size.</li>
+  </ul>
+
+  <h3>Phase 2 · Joint fine-tune</h3>
+  <p>Q-FLAIR freezes each gate's weight once found, so Caro et al.'s idea of gates changing during optimization does not apply to Phase 1 alone. We warm-start from the finished circuit and run a joint Adam fine-tune over all weights, with mini-batches and early stopping. K is the number of gates whose weight moves by more than δ = 0.05.</p>
+  <p>We record the validation loss at the Phase-1 weights as a baseline and keep whichever weights give the lower validation loss. Phase 2 can therefore never report a worse model than Phase 1 alone.</p>
+
+  <h3>The bound we test</h3>
+  <p>We use the full Theorem 3 bound, minimized over K, and not the single-term simplification:</p>
+  <div class="math">B<sub>K</sub> = min<sub>K</sub> [ √( K log(MT) / N ) + Σ<sub>k&gt;K</sub> M Δ<sub>k</sub> ]</div>
+  <p>If fine-tuning makes no improvement, every Δ<sub>k</sub> is exactly zero and the bound is trivially zero. That does not reflect a real guarantee, so such runs are flagged as not applicable.</p>
+</section>
+
+<section id="setup">
+  <h2>Experimental setup</h2>
+  <div class="tbl"><table>
+    <tbody>
+      <tr><td style="text-align:left;font-weight:700">Task</td><td style="text-align:left">MNIST digits 3 vs 5, raw 784-pixel intensities rescaled to [−π, π] with training-set statistics</td></tr>
+      <tr><td style="text-align:left;font-weight:700">Sweep</td><td style="text-align:left">N ∈ {2000, 4000, 6000, 8000, 10000}, 3 seeds each, 15 runs</td></tr>
+      <tr><td style="text-align:left;font-weight:700">Test set</td><td style="text-align:left">One fixed held-out set of 1000 examples</td></tr>
+      <tr><td style="text-align:left;font-weight:700">Loss and threshold</td><td style="text-align:left">Negative log-likelihood; ROC-style decision threshold maximizing balanced accuracy on the training set</td></tr>
+      <tr><td style="text-align:left;font-weight:700">Simulation</td><td style="text-align:left">Exact statevector simulation in PennyLane; SciPy's bounded scalar minimizer for the classical feature search</td></tr>
+      <tr><td style="text-align:left;font-weight:700">Runtime</td><td style="text-align:left">Minutes to tens of minutes per run, depending on N and gate count</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="results">
+  <h2>Results</h2>
+  <h3>Per-N summary</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>N</th><th>T* (mean ± SD)</th><th>test acc. (mean ± SD)</th><th>gen. gap (mean ± SD)</th></tr></thead>
+    <tbody>
+      <tr><td>2000</td><td>22.67 ± 9.07</td><td>0.892 ± 0.028</td><td>0.0089 ± 0.0047</td></tr>
+      <tr><td>4000</td><td>16.33 ± 2.52</td><td>0.841 ± 0.008</td><td>0.0141 ± 0.0123</td></tr>
+      <tr><td>6000</td><td>20.67 ± 4.73</td><td>0.892 ± 0.027</td><td>0.0045 ± 0.0028</td></tr>
+      <tr><td>8000</td><td>18.00 ± 1.00</td><td>0.882 ± 0.001</td><td>0.0048 ± 0.0024</td></tr>
+      <tr><td>10000</td><td>22.67 ± 8.96</td><td>0.874 ± 0.022</td><td>0.0128 ± 0.0101</td></tr>
+    </tbody></table></div>
+  <p class="refs">Mean ± SD across 3 seeds on full-resolution (784-pixel) MNIST.</p>
+
+  <figure class="fig">
+    <div class="grid2">
+      <div class="panel"><span>(a)</span><img src="assets/fig1a.png" alt="Circuit size T* versus training-set size N, bars with standard-deviation error bars" loading="lazy"></div>
+      <div class="panel"><span>(b)</span><img src="assets/fig1b.png" alt="Test accuracy versus N" loading="lazy"></div>
+      <div class="panel"><span>(c)</span><img src="assets/fig1c.png" alt="Generalization gap versus N" loading="lazy"></div>
+      <div class="panel"><span>(d)</span><img src="assets/fig1d.png" alt="Scatter of generalization gap against the full Theorem 3 bound B_K for 14 runs, all below the gap equals bound line" loading="lazy"></div>
+    </div>
+    <figcaption><b>Figure 1.</b> Training-set size N versus (a) circuit size T*, (b) test accuracy, (c) generalization gap, and (d) generalization gap versus the full Caro et al. Theorem 3 bound B<sub>K</sub>. The shaded region in (d) is where the bound holds. Bars show mean ± SD over 3 seeds. Vector versions (PDF, SVG) are in <a href="https://github.com/IQSeC-Lab/Toward-Joint-Optimization-of-Circuit-Depth-and-Training-Data/tree/main/experiments/expA_raw784/figures_hires">figures_hires/</a>.</figcaption>
+  </figure>
+
+  <h3>No discernible scaling trend</h3>
+  <p>We might expect more data to support a larger, more accurate circuit. The results do not support this. Neither T* nor test accuracy varies monotonically with N (Table, Fig. 1a–c). Circuit size ranges between 16 and 23 gates and accuracy between 84% and 89%, with no clear pattern across N. The seed-to-seed standard deviation reaches ±9 gates, which is comparable to the whole spread across the five values of N.</p>
+
+  <h3>Consistency with Caro et al.'s bound</h3>
+  <p>One of the 15 runs (N = 10000) made no improvement during fine-tuning, so all its gate weights stayed identical and K = 0 by construction. The bound would trivially equal zero there, so we exclude that run and analyze the 14 applicable runs. Across these, the empirical gap never exceeds the full bound (Fig. 1d). The two are only weakly correlated (r = 0.12), which is no better than raw T alone (r = 0.05). The bound holds as a valid guarantee, but at this scale and dimensionality it is not a useful predictor of the gap.</p>
+
+  <h3>What one growth run looks like</h3>
+  <figure class="fig">
+    <img src="assets/growth_curve_example.png" alt="Q-FLAIR growth curve for one run at N=10000: training loss and accuracy versus number of gates" loading="lazy">
+    <figcaption>Phase 1 for one run (N = 10000, seed 0, 18 gates). Left: the training loss drops sharply with the first gate and then flattens. Right: train and test accuracy as gates are added.</figcaption>
+  </figure>
+</section>
+
+<section id="discussion">
+  <h2>Discussion</h2>
+  <p>We attribute the absence of an N-dependent trend to the dimensionality of the candidate feature space. With only ten candidate features, a fixed loss-improvement threshold would interact visibly with N: a noisy loss estimate at small N would let marginal candidates clear the threshold by chance and inflate circuit size. With 784 raw-pixel candidates, some gate clears the same threshold at almost any N, which decouples the stopping decision from data availability. Feature dimensionality therefore acts as a confounding factor that must be addressed explicitly.</p>
+  <p>A more principled stopping rule might scale its threshold with both N and the candidate-pool size, for instance by correcting for the number of comparisons made per iteration.</p>
+  <div class="two">
+    <div class="card"><b>Limitations</b>
+      <ul>
+        <li>Single dataset and task. It is unknown whether the findings carry over to other high-dimensional inputs or to Q-FLAIR's QSVM variant.</li>
+        <li>Three seeds per N limit statistical power. A trend smaller than the seed variance could exist.</li>
+        <li>Phase 2 is our addition. Its learning rate and threshold δ were chosen once and not tested, so K and the correlation could change.</li>
+      </ul></div>
+    <div class="card"><b>Conclusion</b>
+      <p>Q-FLAIR's growth, run at five training-set sizes, yields no joint depth–data scaling relationship. Caro et al.'s bound is never violated in the 14 applicable runs, but it correlates only weakly with the observed gap. Joint optimization of circuit depth and training data size therefore cannot be assumed to emerge from an adaptive growth algorithm and a generalization bound alone.</p></div>
+  </div>
+</section>
+
+<section id="reproduce">
+  <h2>Reproduce</h2>
+  <p>Setup, data, the Slurm scripts and the figure code are described in the <a href="https://github.com/IQSeC-Lab/Toward-Joint-Optimization-of-Circuit-Depth-and-Training-Data#readme">README</a>. The short version:</p>
+<pre><code>pip install -r requirements.txt
+
+# one training-set size (3 seeds), from the repository root
+cd experiments/expA_raw784/expA_N2000
+python run_experiment.py
+
+# regenerate the figures from all runs
+cd ..
+python make_figures.py --data . --dpi 600 --formats png pdf svg</code></pre>
+</section>
+
+<section id="cite">
+  <h2>Citation</h2>
+<pre><code>@inproceedings{nowmi2026jointoptimization,
+  title     = {Toward Joint Optimization of Circuit Depth and Training Data Size
+               in Adaptively Grown Quantum Classifiers},
+  author    = {Nowmi, Saeefa Rubaiyet and Kamol, Md Mahmuduzzaman and Rahman, Mohammad Saidur},
+  booktitle = {NeurIPS 2026 Workshop on Secure and Trustworthy Quantum Machine Learning (SaTQuML)},
+  year      = {2026}
+}</code></pre>
+  <h3>References</h3>
+  <ol class="refs">
+    <li>M. C. Caro, H.-Y. Huang, M. Cerezo, K. Sharma, A. Sornborger, L. Cincio, P. J. Coles. Generalization in quantum machine learning from few training data. <i>Nature Communications</i> 13:4919, 2022.</li>
+    <li>J. Jäger, P. Elsässer, E. Torabian. Quantum feature-map learning with reduced resource overhead. <i>Physical Review Research</i> 8:023247, 2026.</li>
+    <li>H. R. Grimsley, S. E. Economou, E. Barnes, N. J. Mayhall. An adaptive variational algorithm for exact molecular simulations on a quantum computer. <i>Nature Communications</i> 10:3007, 2019.</li>
+    <li>M. Bilkis, M. Cerezo, G. Verdon, P. J. Coles, L. Cincio. A semi-agnostic ansatz with variable structure for quantum machine learning. arXiv:2103.06712, 2021.</li>
+  </ol>
+</section>
+</main>
+
+<footer><div class="wrap">IQSeC Lab · NeurIPS 2026 Workshop SaTQuML. Code and results: <a href="https://github.com/IQSeC-Lab/Toward-Joint-Optimization-of-Circuit-Depth-and-Training-Data">GitHub repository</a>.</div></footer>
+</body>
+</html>
