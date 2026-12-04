@@ -165,23 +165,3 @@ Useful options:
 
 The script prints how many runs are plotted in panel (d), how many are under the bound, and the correlation. With the included results this should read 14 runs, 14 under the bound, r = 0.12.
 
-## Project page
-
-The page in `docs/` is served by GitHub Pages. To publish it, open the repository's **Settings → Pages**, choose **Deploy from a branch**, select branch `main` and folder `/docs`, and save.
-
-## Citation
-
-```bibtex
-@inproceedings{nowmi2026jointoptimization,
-  title     = {Toward Joint Optimization of Circuit Depth and Training Data Size
-               in Adaptively Grown Quantum Classifiers},
-  author    = {Nowmi, Saeefa Rubaiyet and Kamol, Md Mahmuduzzaman and Rahman, Mohammad Saidur},
-  booktitle = {NeurIPS 2026 Workshop on Secure and Trustworthy Quantum Machine Learning (SaTQuML)},
-  year      = {2026}
-}
-```
-
-## References
-
-1. M. C. Caro, H.-Y. Huang, M. Cerezo, K. Sharma, A. Sornborger, L. Cincio, P. J. Coles. Generalization in quantum machine learning from few training data. *Nature Communications* 13:4919, 2022.
-2. J. Jäger, P. Elsässer, E. Torabian. Quantum feature-map learning with reduced resource overhead. *Physical Review Research* 8:023247, 2026.
