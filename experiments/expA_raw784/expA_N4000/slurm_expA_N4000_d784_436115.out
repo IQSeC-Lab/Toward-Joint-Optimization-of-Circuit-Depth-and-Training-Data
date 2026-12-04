@@ -1,0 +1,30 @@
+Job started: Fri Sep  4 04:17:59 PM MDT 2026
+Running on: cnode063.hpc.local
+Python: /home/jlopez126/work/conda_envs/quid_env/bin/python
+----------------------------------------
+[data] Found existing dataset at /gpfs/work/jlopez126/Nowmi/SaTQML/data/MNIST/mnist_3v5_raw784.npz, using it.
+[run_experiment] Experiment A (Q-FLAIR-faithful growth), N=4000, growth_delta_L=0.001, no gate cap
+[run_experiment] --- run1 (seed=0) ---
+    [phase1] growing ansatz (Q-FLAIR gate-by-gate) ...
+    [phase1] done: 19 gates (19 trainable, 0 fixed H), 20 iterations, 958 circuit evals, 348.8s
+    [phase2] joint fine-tune (Caro's K) ...
+    [phase2] done: T=19  K=4  epochs=8  26.9s
+  run seed=0: gates=19 T=19 K=4  test_acc=0.8370  gen_gap=0.0236  total_time=375.7s
+
+[run_experiment] --- run2 (seed=1) ---
+    [phase1] growing ansatz (Q-FLAIR gate-by-gate) ...
+    [phase1] done: 14 gates (14 trainable, 0 fixed H), 15 iterations, 718 circuit evals, 262.5s
+    [phase2] joint fine-tune (Caro's K) ...
+    [phase2] done: T=14  K=0  epochs=7  17.8s
+  run seed=1: gates=14 T=14 K=0  test_acc=0.8360  gen_gap=0.0002  total_time=280.2s
+
+[run_experiment] --- run3 (seed=2) ---
+    [phase1] growing ansatz (Q-FLAIR gate-by-gate) ...
+    [phase1] done: 16 gates (16 trainable, 0 fixed H), 17 iterations, 814 circuit evals, 294.7s
+    [phase2] joint fine-tune (Caro's K) ...
+    [phase2] done: T=16  K=5  epochs=9  24.1s
+  run seed=2: gates=16 T=16 K=5  test_acc=0.8510  gen_gap=0.0184  total_time=318.9s
+
+[run_experiment] Done.
+----------------------------------------
+Job finished: Fri Sep  4 04:34:21 PM MDT 2026

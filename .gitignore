@@ -1,0 +1,6 @@
+data/
+__pycache__/
+*.zip
+slurm_*.err
+experiments/experiment1_adaptive_joint_growth/
+.ipynb_checkpoints/

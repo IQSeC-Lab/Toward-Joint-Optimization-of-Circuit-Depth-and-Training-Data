@@ -1,0 +1,186 @@
+{
+  "ansatz": [
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": 0.9423658544104567,
+      "feature_idx": 220
+    },
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": -0.13492439270486598,
+      "feature_idx": 296
+    },
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": -0.16168955835681453,
+      "feature_idx": 299
+    },
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": 0.15092057906126857,
+      "feature_idx": 187
+    },
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": -0.09656069624779066,
+      "feature_idx": 300
+    },
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": 0.11217906702965412,
+      "feature_idx": 263
+    },
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": -0.1055401342064972,
+      "feature_idx": 294
+    },
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": -0.0891684423329949,
+      "feature_idx": 298
+    },
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": 0.05568664292433529,
+      "feature_idx": 346
+    },
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": 0.06447962389385854,
+      "feature_idx": 213
+    },
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": -0.03613658966932458,
+      "feature_idx": 302
+    },
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": 0.042820243807665706,
+      "feature_idx": 326
+    },
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": -0.03989607159945812,
+      "feature_idx": 297
+    },
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": 0.03201551896468932,
+      "feature_idx": 599
+    },
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": -0.029013638985370016,
+      "feature_idx": 380
+    },
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": -0.02754297354469967,
+      "feature_idx": 301
+    },
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": 0.03196618334817772,
+      "feature_idx": 344
+    },
+    {
+      "type": "Rx",
+      "wires": [
+        0
+      ],
+      "param_type": "weight_data",
+      "theta": -0.028022374477688447,
+      "feature_idx": 266
+    }
+  ],
+  "theta_final": [
+    1.0487388035354814,
+    -0.13070990950110078,
+    -0.11284244273219138,
+    0.10633033001396638,
+    -0.08189068271271079,
+    0.10974244372284896,
+    -0.07932253926053234,
+    -0.08534554515739091,
+    0.05791592976564749,
+    0.05750999882727359,
+    -0.16186357325723882,
+    0.06143253875814831,
+    -0.06005826095206344,
+    0.02450974392777378,
+    -0.039115109986625,
+    -0.07577757713189795,
+    0.05456207308959872,
+    -0.03635183435713928
+  ]
+}

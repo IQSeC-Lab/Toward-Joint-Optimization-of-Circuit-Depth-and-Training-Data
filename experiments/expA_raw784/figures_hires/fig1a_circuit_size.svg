@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="399.8475pt" height="385.276pt" viewBox="0 0 399.8475 385.276" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T13:48:39.330340</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 385.276 
+L 399.8475 385.276 
+L 399.8475 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 57.8475 329.076 
+L 392.6475 329.076 
+L 392.6475 29.7 
+L 57.8475 29.7 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="ma623b52fb1" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#ma623b52fb1" x="92.915484" y="329.076" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 18px; font-family: 'Calibri', 'Carlito', 'DejaVu Sans', sans-serif; text-anchor: middle" x="92.915484" y="349.576" transform="rotate(-0 92.915484 349.576)">2000</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#ma623b52fb1" x="159.081492" y="329.076" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 18px; font-family: 'Calibri', 'Carlito', 'DejaVu Sans', sans-serif; text-anchor: middle" x="159.081492" y="349.576" transform="rotate(-0 159.081492 349.576)">4000</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#ma623b52fb1" x="225.2475" y="329.076" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 18px; font-family: 'Calibri', 'Carlito', 'DejaVu Sans', sans-serif; text-anchor: middle" x="225.2475" y="349.576" transform="rotate(-0 225.2475 349.576)">6000</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#ma623b52fb1" x="291.413508" y="329.076" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 18px; font-family: 'Calibri', 'Carlito', 'DejaVu Sans', sans-serif; text-anchor: middle" x="291.413508" y="349.576" transform="rotate(-0 291.413508 349.576)">8000</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#ma623b52fb1" x="357.579516" y="329.076" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 18px; font-family: 'Calibri', 'Carlito', 'DejaVu Sans', sans-serif; text-anchor: middle" x="357.579516" y="349.576" transform="rotate(-0 357.579516 349.576)">10000</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <!-- $N$ -->
+     <g transform="translate(218.7475 373.076)">
+      <text>
+       <tspan x="0" y="-0.328125" style="font-style: italic; font-size: 20px; font-family: 'Calibri'">N</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <path d="M 57.8475 329.076 
+L 392.6475 329.076 
+" clip-path="url(#pdfeb6539b8)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7">
+      <defs>
+       <path id="m64255c94cf" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m64255c94cf" x="57.8475" y="329.076" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 18px; font-family: 'Calibri', 'Carlito', 'DejaVu Sans', sans-serif; text-anchor: end" x="50.8475" y="335.826" transform="rotate(-0 50.8475 335.826)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <path d="M 57.8475 284.161687 
+L 392.6475 284.161687 
+" clip-path="url(#pdfeb6539b8)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m64255c94cf" x="57.8475" y="284.161687" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 18px; font-family: 'Calibri', 'Carlito', 'DejaVu Sans', sans-serif; text-anchor: end" x="50.8475" y="290.911687" transform="rotate(-0 50.8475 290.911687)">5</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_10">
+      <path d="M 57.8475 239.247373 
+L 392.6475 239.247373 
+" clip-path="url(#pdfeb6539b8)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m64255c94cf" x="57.8475" y="239.247373" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 18px; font-family: 'Calibri', 'Carlito', 'DejaVu Sans', sans-serif; text-anchor: end" x="50.8475" y="245.997373" transform="rotate(-0 50.8475 245.997373)">10</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_12">
+      <path d="M 57.8475 194.33306 
+L 392.6475 194.33306 
+" clip-path="url(#pdfeb6539b8)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m64255c94cf" x="57.8475" y="194.33306" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 18px; font-family: 'Calibri', 'Carlito', 'DejaVu Sans', sans-serif; text-anchor: end" x="50.8475" y="201.08306" transform="rotate(-0 50.8475 201.08306)">15</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_14">
+      <path d="M 57.8475 149.418746 
+L 392.6475 149.418746 
+" clip-path="url(#pdfeb6539b8)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m64255c94cf" x="57.8475" y="149.418746" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 18px; font-family: 'Calibri', 'Carlito', 'DejaVu Sans', sans-serif; text-anchor: end" x="50.8475" y="156.168746" transform="rotate(-0 50.8475 156.168746)">20</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_16">
+      <path d="M 57.8475 104.504433 
+L 392.6475 104.504433 
+" clip-path="url(#pdfeb6539b8)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m64255c94cf" x="57.8475" y="104.504433" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 18px; font-family: 'Calibri', 'Carlito', 'DejaVu Sans', sans-serif; text-anchor: end" x="50.8475" y="111.254433" transform="rotate(-0 50.8475 111.254433)">25</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_18">
+      <path d="M 57.8475 59.590119 
+L 392.6475 59.590119 
+" clip-path="url(#pdfeb6539b8)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m64255c94cf" x="57.8475" y="59.590119" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 18px; font-family: 'Calibri', 'Carlito', 'DejaVu Sans', sans-serif; text-anchor: end" x="50.8475" y="66.340119" transform="rotate(-0 50.8475 66.340119)">30</text>
+     </g>
+    </g>
+    <g id="text_14">
+     <!-- $T^{*}$ (circuit size) -->
+     <g transform="translate(23.6 239.488) rotate(-90)">
+      <text>
+       <tspan x="0" y="-0.779688" style="font-style: italic; font-size: 20px; font-family: 'Calibri'">T</tspan>
+       <tspan x="10.970729" y="-7.320312" style="font-size: 14px; font-family: 'Calibri'">*</tspan>
+       <tspan x="18.410573" y="-0.779688" style="font-size: 20px; font-family: 'Calibri'"> </tspan>
+       <tspan x="22.932057" y="-0.779688" style="font-size: 20px; font-family: 'Calibri'">(</tspan>
+       <tspan x="28.99651" y="-0.779688" style="font-size: 20px; font-family: 'Calibri'">c</tspan>
+       <tspan x="37.453542" y="-0.779688" style="font-size: 20px; font-family: 'Calibri'">i</tspan>
+       <tspan x="42.043385" y="-0.779688" style="font-size: 20px; font-family: 'Calibri'">r</tspan>
+       <tspan x="49.016042" y="-0.779688" style="font-size: 20px; font-family: 'Calibri'">c</tspan>
+       <tspan x="57.473073" y="-0.779688" style="font-size: 20px; font-family: 'Calibri'">u</tspan>
+       <tspan x="67.980885" y="-0.779688" style="font-size: 20px; font-family: 'Calibri'">i</tspan>
+       <tspan x="72.570729" y="-0.779688" style="font-size: 20px; font-family: 'Calibri'">t</tspan>
+       <tspan x="79.269948" y="-0.779688" style="font-size: 20px; font-family: 'Calibri'"> </tspan>
+       <tspan x="83.791432" y="-0.779688" style="font-size: 20px; font-family: 'Calibri'">s</tspan>
+       <tspan x="91.613698" y="-0.779688" style="font-size: 20px; font-family: 'Calibri'">i</tspan>
+       <tspan x="96.203542" y="-0.779688" style="font-size: 20px; font-family: 'Calibri'">z</tspan>
+       <tspan x="104.103932" y="-0.779688" style="font-size: 20px; font-family: 'Calibri'">e</tspan>
+       <tspan x="114.055104" y="-0.779688" style="font-size: 20px; font-family: 'Calibri'">)</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 73.065682 329.076 
+L 112.765287 329.076 
+L 112.765287 125.464446 
+L 73.065682 125.464446 
+z
+" clip-path="url(#pdfeb6539b8)" style="fill: #7b62b0; opacity: 0.85; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 139.23169 329.076 
+L 178.931294 329.076 
+L 178.931294 182.355909 
+L 139.23169 182.355909 
+z
+" clip-path="url(#pdfeb6539b8)" style="fill: #7b62b0; opacity: 0.85; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 205.397698 329.076 
+L 245.097302 329.076 
+L 245.097302 143.430171 
+L 205.397698 143.430171 
+z
+" clip-path="url(#pdfeb6539b8)" style="fill: #7b62b0; opacity: 0.85; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 271.563706 329.076 
+L 311.26331 329.076 
+L 311.26331 167.384471 
+L 271.563706 167.384471 
+z
+" clip-path="url(#pdfeb6539b8)" style="fill: #7b62b0; opacity: 0.85; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 337.729713 329.076 
+L 377.429318 329.076 
+L 377.429318 125.464446 
+L 337.729713 125.464446 
+z
+" clip-path="url(#pdfeb6539b8)" style="fill: #7b62b0; opacity: 0.85; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 57.8475 329.076 
+L 57.8475 29.7 
+" style="fill: none; stroke: #000000; stroke-width: 1.1; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 57.8475 329.076 
+L 392.6475 329.076 
+" style="fill: none; stroke: #000000; stroke-width: 1.1; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 92.915484 206.972891 
+L 92.915484 43.956 
+" clip-path="url(#pdfeb6539b8)" style="fill: none; stroke: #000000; stroke-width: 1.4"/>
+    <path d="M 159.081492 204.962285 
+L 159.081492 159.749534 
+" clip-path="url(#pdfeb6539b8)" style="fill: none; stroke: #000000; stroke-width: 1.4"/>
+    <path d="M 225.2475 185.881524 
+L 225.2475 100.978818 
+" clip-path="url(#pdfeb6539b8)" style="fill: none; stroke: #000000; stroke-width: 1.4"/>
+    <path d="M 291.413508 176.367334 
+L 291.413508 158.401609 
+" clip-path="url(#pdfeb6539b8)" style="fill: none; stroke: #000000; stroke-width: 1.4"/>
+    <path d="M 357.579516 205.976824 
+L 357.579516 44.952067 
+" clip-path="url(#pdfeb6539b8)" style="fill: none; stroke: #000000; stroke-width: 1.4"/>
+   </g>
+   <g id="line2d_20">
+    <defs>
+     <path id="m7a872d7d73" d="M 5 0 
+L -5 -0 
+" style="stroke: #000000; stroke-width: 1.4"/>
+    </defs>
+    <g clip-path="url(#pdfeb6539b8)">
+     <use xlink:href="#m7a872d7d73" x="92.915484" y="206.972891" style="fill: #1f77b4; stroke: #000000; stroke-width: 1.4"/>
+     <use xlink:href="#m7a872d7d73" x="159.081492" y="204.962285" style="fill: #1f77b4; stroke: #000000; stroke-width: 1.4"/>
+     <use xlink:href="#m7a872d7d73" x="225.2475" y="185.881524" style="fill: #1f77b4; stroke: #000000; stroke-width: 1.4"/>
+     <use xlink:href="#m7a872d7d73" x="291.413508" y="176.367334" style="fill: #1f77b4; stroke: #000000; stroke-width: 1.4"/>
+     <use xlink:href="#m7a872d7d73" x="357.579516" y="205.976824" style="fill: #1f77b4; stroke: #000000; stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="line2d_21">
+    <g clip-path="url(#pdfeb6539b8)">
+     <use xlink:href="#m7a872d7d73" x="92.915484" y="43.956" style="fill: #1f77b4; stroke: #000000; stroke-width: 1.4"/>
+     <use xlink:href="#m7a872d7d73" x="159.081492" y="159.749534" style="fill: #1f77b4; stroke: #000000; stroke-width: 1.4"/>
+     <use xlink:href="#m7a872d7d73" x="225.2475" y="100.978818" style="fill: #1f77b4; stroke: #000000; stroke-width: 1.4"/>
+     <use xlink:href="#m7a872d7d73" x="291.413508" y="158.401609" style="fill: #1f77b4; stroke: #000000; stroke-width: 1.4"/>
+     <use xlink:href="#m7a872d7d73" x="357.579516" y="44.952067" style="fill: #1f77b4; stroke: #000000; stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 22px; font-family: 'Calibri', 'Carlito', 'DejaVu Sans', sans-serif; text-anchor: middle" x="225.2475" y="23.7" transform="rotate(-0 225.2475 23.7)">Circuit size</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pdfeb6539b8">
+   <rect x="57.8475" y="29.7" width="334.8" height="299.376"/>
+  </clipPath>
+ </defs>
+</svg>
